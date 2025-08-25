@@ -36,6 +36,13 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+class AIChatRequest(BaseModel):
+    system: str
+    user: str
+
+class AIChatResponse(BaseModel):
+    response: str
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
