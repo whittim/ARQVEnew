@@ -60,6 +60,34 @@ async def get_status_checks():
     status_checks = await db.status_checks.find().to_list(1000)
     return [StatusCheck(**status_check) for status_check in status_checks]
 
+@api_router.post("/ai-chat", response_model=AIChatResponse)
+async def ai_chat(request: AIChatRequest):
+    try:
+        from emergentintegrations.llm.chat import LlmChat, UserMessage
+        
+        # Get API key from environment
+        api_key = os.getenv('EMERGENT_LLM_KEY')
+        if not api_key:
+            raise HTTPException(status_code=500, detail="No API key configured")
+        
+        # Initialize the chat with the API key and system message
+        chat = LlmChat(
+            api_key=api_key,
+            session_id=f"arqve-stylist-{uuid.uuid4()}",
+            system_message=request.system
+        ).with_model("openai", "gpt-4o-mini")
+        
+        # Create user message
+        user_message = UserMessage(text=request.user)
+        
+        # Send message and get response
+        response = await chat.send_message(user_message)
+        
+        return AIChatResponse(response=response)
+    except Exception as e:
+        logger.error(f"AI Chat error: {str(e)}")
+        raise HTTPException(status_code=500, detail="AI service temporarily unavailable")
+
 # Include the router in the main app
 app.include_router(api_router)
 
