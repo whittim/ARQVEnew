@@ -1,0 +1,17 @@
+{
+  "cli": { "version": ">= 3.21.0" },
+  "build": {
+    "production": {
+      "ios": {
+        "image": "latest"
+      },
+      "channel": "production",
+      "env": {
+        "OPENAI_API_KEY": "@OPENAI_API_KEY"
+      }
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
