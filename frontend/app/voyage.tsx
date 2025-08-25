@@ -9,6 +9,8 @@ import {
   TouchableOpacity,
   Alert,
 } from 'react-native';
+import { dailyHighLowByCity } from '../src/services/weather';
+import { aiStylistChat } from '../src/services/openai';
 
 interface WeatherData {
   tmax: number;
@@ -28,33 +30,8 @@ export default function Voyage() {
     setWeatherLoading(true);
     
     try {
-      // Call Open-Meteo Weather API
-      const geocodeResponse = await fetch(
-        `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city.trim())}&count=1`
-      );
-      
-      if (!geocodeResponse.ok) throw new Error('Geocoding failed');
-      
-      const geocodeData = await geocodeResponse.json();
-      
-      if (!geocodeData.results || geocodeData.results.length === 0) {
-        throw new Error(`City "${city}" not found`);
-      }
-      
-      const { latitude, longitude } = geocodeData.results[0];
-      
-      const weatherResponse = await fetch(
-        `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&daily=temperature_2m_max,temperature_2m_min&timezone=auto`
-      );
-      
-      if (!weatherResponse.ok) throw new Error('Weather API failed');
-      
-      const weatherData = await weatherResponse.json();
-      
-      const tmax = weatherData.daily.temperature_2m_max[0];
-      const tmin = weatherData.daily.temperature_2m_min[0];
-      
-      setWeather({ tmax, tmin });
+      const data = await dailyHighLowByCity(city.trim());
+      setWeather(data);
     } catch (error) {
       Alert.alert('Weather Error', error instanceof Error ? error.message : 'Failed to fetch weather');
     } finally {
@@ -72,27 +49,17 @@ export default function Voyage() {
     setAiResponse('');
 
     try {
-      const backendUrl = process.env.EXPO_PUBLIC_BACKEND_URL || 'http://localhost:8001';
-      const response = await fetch(`${backendUrl}/api/ai-chat`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          system: "You are ARQVE's AI Stylist. Be concise, stylish, and specific. Always suggest full looks (layers, shoes, accessories). Offer 2–3 options when relevant.",
-          user: `Destination: ${city}
+      const systemPrompt = "You are ARQVE's AI Stylist. Be concise, stylish, and specific. Always suggest full looks (layers, shoes, accessories). Offer 2–3 options when relevant.";
+      
+      const userPrompt = `Destination: ${city}
 Weather highs/lows: ${weather.tmax}°C / ${weather.tmin}°C
 Activities: nice dinners, museums, 2 nightlife events
 Style: neutral palette, tailored
 
-Task: Plan 3 looks with shoes & accessories. Include 3 quick pro tips.`
-        }),
-      });
+Task: Plan 3 looks with shoes & accessories. Include 3 quick pro tips.`;
 
-      if (!response.ok) throw new Error(`API error: ${response.status}`);
-
-      const data = await response.json();
-      setAiResponse(data.response || 'No response from AI');
+      const response = await aiStylistChat(systemPrompt, userPrompt);
+      setAiResponse(response);
     } catch (error) {
       Alert.alert('AI Error', error instanceof Error ? error.message : 'Failed to get AI response');
     } finally {
