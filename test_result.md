@@ -196,3 +196,5 @@ test_plan:
 agent_communication:
     -agent: "testing"
     -message: "Initial assessment complete. Found that Pack and Fit tabs are not implemented as per requirements - they are placeholder screens. Will test implemented features: navigation, Voyage weather/AI functionality, and mobile responsiveness."
+    -agent: "testing"
+    -message: "CRITICAL ISSUE FOUND: App is showing Expo welcome screen instead of actual ARQVE app content. This suggests expo-router is not recognizing the app directory files. The issue persists even after modifying files and clearing cache. Metro is running in CI mode which prevents reloads. This is a blocking issue that prevents any meaningful testing of the app functionality."
