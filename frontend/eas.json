@@ -5,9 +5,13 @@
       "ios": {
         "image": "latest"
       },
-      "channel": "production",
       "env": {
         "OPENAI_API_KEY": "@OPENAI_API_KEY"
+      }
+    },
+    "development": {
+      "ios": {
+        "image": "latest"
       }
     }
   },

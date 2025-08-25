@@ -2,74 +2,79 @@
 
 A minimal, chic fashion app built with React Native and Expo.
 
-## Features
+## 🚀 Quick Start
 
-- **5-Tab Navigation**: Closet, Lookbook, Fit, Voyage, Pack
-- **AI Stylist**: OpenAI-powered outfit recommendations (Voyage tab)
-- **Weather Integration**: Open-Meteo weather data for trip planning
-- **Minimal Design**: Black/white aesthetic with clean typography
+### Prerequisites
+- Node.js 18+ and yarn
+- Expo CLI: `npm install -g @expo/eas-cli`
+- iOS development environment (for building)
 
-## Setup
+### Development Setup
 
-1. Install dependencies:
+1. **Install dependencies:**
    ```bash
    yarn install
    ```
 
-2. Create `.env` file with your OpenAI API key:
+2. **Configure environment variables:**
    ```bash
    cp .env.example .env
-   # Edit .env and add: OPENAI_API_KEY=sk-your-key-here
+   # Edit .env and add your OpenAI API key:
+   # OPENAI_API_KEY=sk-proj-your-key-here
    ```
    
-   **Note**: If no OpenAI key is provided, the app will fallback to Emergent Universal LLM Key for testing.
+   **Note:** If no OpenAI key is provided, the app will automatically use Emergent Universal LLM Key for local testing.
 
-3. Start the development server:
+3. **Start development server:**
    ```bash
-   yarn start
-   # or
-   npx expo start
+   npx expo start --clear
    ```
 
-## Building for iOS
+### 📱 Building for iOS (TestFlight)
 
-1. Install EAS CLI:
+1. **Set up EAS secrets:**
    ```bash
-   npm install -g @expo/eas-cli
+   eas secret:create --name OPENAI_API_KEY --value sk-proj-your-key-here
    ```
 
-2. Add your OpenAI API key to EAS secrets:
-   ```bash
-   eas secret:create --name OPENAI_API_KEY --value sk-your-key-here
-   ```
-
-3. Build for iOS:
+2. **Build for iOS:**
    ```bash
    eas build -p ios
    ```
 
-4. Submit to TestFlight:
+3. **Submit to TestFlight:**
    ```bash
    eas submit -p ios
    ```
 
-## Tech Stack
+## ✨ Features
+
+### 5-Tab Navigation
+- **Closet**: Digital wardrobe management
+- **Lookbook**: Style creation and inspiration  
+- **Fit**: Weekly outfit planning (7-day view)
+- **Voyage**: AI-powered trip planning with weather integration
+- **Pack**: Interactive packing checklist
+
+### Core Integrations
+- **AI Stylist**: OpenAI-powered outfit recommendations
+- **Weather**: Open-Meteo weather data (no API key required)
+- **Direct API**: No backend dependency - all calls direct from mobile app
+
+## 🛠️ Technical Stack
 
 - **React Native + Expo**: Cross-platform mobile development
-- **TypeScript**: Type safety and better developer experience
+- **TypeScript**: Type safety and better developer experience  
 - **Expo Router**: File-based routing with tabs
 - **React Native Dotenv**: Environment variable management
+- **Direct API Integration**: OpenAI + Open-Meteo APIs
 
-## Services
-
-- **OpenAI**: AI stylist chat (gpt-4o-mini)
-- **Open-Meteo**: Weather data (no API key required)
-
-## App Structure
+## 📁 Project Structure
 
 ```
 app/
 ├── _layout.tsx          # Tab navigation
+├── index.tsx            # Route redirect
 ├── closet.tsx           # Digital closet management
 ├── lookbook.tsx         # Look creation
 ├── fit.tsx              # Weekly outfit planning
@@ -77,19 +82,59 @@ app/
 └── pack.tsx             # Packing list with checkboxes
 
 src/
-├── theme.ts             # Design tokens
-├── components/          # Reusable UI components
-│   ├── Card.tsx
-│   ├── Button.tsx
-│   └── SectionHeader.tsx
-└── services/            # API integrations
-    ├── openai.ts        # AI stylist chat
-    └── weather.ts       # Weather data
+├── config.ts            # App configuration
+├── services/            # API integrations
+│   ├── openai.ts        # AI stylist chat
+│   └── weather.ts       # Weather data
+└── components/          # Reusable UI components (future)
 ```
 
-## Design System
+## 🎨 Design System
 
-- **Colors**: White background, black foreground, minimal palette
-- **Typography**: System fonts with high contrast
-- **Spacing**: 8pt grid (8, 16, 24, 32px)
-- **Radius**: 20px for cards and buttons
+**Minimal ARQVE Aesthetic:**
+- Colors: White background (`#FFFFFF`), black foreground (`#111111`)
+- Typography: System fonts with high contrast
+- Spacing: 8pt grid (8, 16, 24, 32px)
+- Radius: 20px for cards and buttons
+
+## 🔑 Environment Variables
+
+**Local Development (.env):**
+```bash
+OPENAI_API_KEY=sk-proj-your-key-here
+```
+
+**Production (EAS Secrets):**
+```bash
+eas secret:create --name OPENAI_API_KEY --value sk-proj-your-key-here
+```
+
+## 🧪 Testing Checklist
+
+### Core Features
+- [ ] **Voyage Tab**: Enter "Tokyo" → "Get Weather" → "Ask for Outfit Plan" returns AI response  
+- [ ] **Pack Tab**: Tap items to toggle ✅/⭕️ states (persists during session)
+- [ ] **Fit Tab**: 7 rows render smoothly, no redbox errors
+- [ ] **Navigation**: All 5 tabs switch correctly
+- [ ] **Weather**: Different cities return different temperatures
+
+### Error Handling
+- [ ] Invalid city name shows appropriate error
+- [ ] Missing OpenAI key shows helpful message
+- [ ] Network errors handled gracefully
+
+## 📦 Build Configuration
+
+**app.json**: Configured for ARQVE branding with iOS bundle identifier `com.arqve.app`
+**eas.json**: Production profile configured to read `OPENAI_API_KEY` from EAS secrets
+
+## 🚀 Deployment
+
+The app is production-ready with:
+- ✅ Direct API integration (no backend deployment needed)
+- ✅ Environment variable support
+- ✅ Error handling and fallbacks
+- ✅ EAS build configuration
+- ✅ TestFlight ready
+
+**Deployment is as simple as:** `eas build -p ios` 🎉
