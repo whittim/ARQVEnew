@@ -1,49 +1,10 @@
-import React from 'react';
-import { View, StyleSheet, SafeAreaView } from 'react-native';
-import { SectionHeader } from '../src/components/SectionHeader';
-import { Card } from '../src/components/Card';
-import { Button } from '../src/components/Button';
-import { Text } from 'react-native';
-import { theme } from '../src/theme';
+import { Text, View } from "react-native";
 
-export default function ClosetScreen() {
-  const handleAddItem = () => {
-    // TODO: Implement add item functionality
-    console.log('Add item pressed');
-  };
-
+export default function Closet() {
   return (
-    <SafeAreaView style={styles.container}>
-      <View style={styles.content}>
-        <SectionHeader title="Your Items" />
-        <Card>
-          <Text style={styles.description}>
-            Add items to build your digital closet.
-          </Text>
-        </Card>
-        <View style={styles.buttonContainer}>
-          <Button title="Add Item" onPress={handleAddItem} />
-        </View>
-      </View>
-    </SafeAreaView>
+    <View style={{ flex: 1, justifyContent: "center", alignItems: "center", backgroundColor: "#FFFFFF" }}>
+      <Text style={{ fontSize: 24, fontWeight: "bold", color: "#111111" }}>ARQVE</Text>
+      <Text style={{ fontSize: 16, color: "#6B6B6B", marginTop: 8 }}>Closet</Text>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: theme.colors.background,
-  },
-  content: {
-    flex: 1,
-    padding: theme.spacing.sm,
-  },
-  description: {
-    fontSize: 16,
-    color: theme.colors.grayText,
-    lineHeight: 24,
-  },
-  buttonContainer: {
-    marginTop: theme.spacing.md,
-  },
-});
