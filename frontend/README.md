@@ -1,50 +1,95 @@
-# Welcome to your Expo app 👋
+# ARQVE - Mobile Fashion App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A minimal, chic fashion app built with React Native and Expo.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **5-Tab Navigation**: Closet, Lookbook, Fit, Voyage, Pack
+- **AI Stylist**: OpenAI-powered outfit recommendations (Voyage tab)
+- **Weather Integration**: Open-Meteo weather data for trip planning
+- **Minimal Design**: Black/white aesthetic with clean typography
 
+## Setup
+
+1. Install dependencies:
    ```bash
-   npm install
+   yarn install
    ```
 
-2. Start the app
-
+2. Create `.env` file with your OpenAI API key:
    ```bash
+   cp .env.example .env
+   # Edit .env and add: OPENAI_API_KEY=sk-your-key-here
+   ```
+   
+   **Note**: If no OpenAI key is provided, the app will fallback to Emergent Universal LLM Key for testing.
+
+3. Start the development server:
+   ```bash
+   yarn start
+   # or
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+## Building for iOS
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+1. Install EAS CLI:
+   ```bash
+   npm install -g @expo/eas-cli
+   ```
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+2. Add your OpenAI API key to EAS secrets:
+   ```bash
+   eas secret:create --name OPENAI_API_KEY --value sk-your-key-here
+   ```
 
-## Get a fresh project
+3. Build for iOS:
+   ```bash
+   eas build -p ios
+   ```
 
-When you're ready, run:
+4. Submit to TestFlight:
+   ```bash
+   eas submit -p ios
+   ```
 
-```bash
-npm run reset-project
+## Tech Stack
+
+- **React Native + Expo**: Cross-platform mobile development
+- **TypeScript**: Type safety and better developer experience
+- **Expo Router**: File-based routing with tabs
+- **React Native Dotenv**: Environment variable management
+
+## Services
+
+- **OpenAI**: AI stylist chat (gpt-4o-mini)
+- **Open-Meteo**: Weather data (no API key required)
+
+## App Structure
+
+```
+app/
+├── _layout.tsx          # Tab navigation
+├── closet.tsx           # Digital closet management
+├── lookbook.tsx         # Look creation
+├── fit.tsx              # Weekly outfit planning
+├── voyage.tsx           # Trip planning with AI + weather
+└── pack.tsx             # Packing list with checkboxes
+
+src/
+├── theme.ts             # Design tokens
+├── components/          # Reusable UI components
+│   ├── Card.tsx
+│   ├── Button.tsx
+│   └── SectionHeader.tsx
+└── services/            # API integrations
+    ├── openai.ts        # AI stylist chat
+    └── weather.ts       # Weather data
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Design System
 
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- **Colors**: White background, black foreground, minimal palette
+- **Typography**: System fonts with high contrast
+- **Spacing**: 8pt grid (8, 16, 24, 32px)
+- **Radius**: 20px for cards and buttons
